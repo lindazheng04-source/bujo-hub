@@ -1,0 +1,19 @@
+{
+  "name": "紙上書桌 · BuJo Hub",
+  "short_name": "紙上書桌",
+  "description": "《墨跡帳》與《紙上收件匣》極簡離線統一入口頁",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#F7F4EF",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23F7F4EF'/%3E%3Crect x='44' y='36' width='104' height='120' rx='8' fill='none' stroke='%23354F44' stroke-width='10'/%3E%3Cpath d='M68 72h56M68 100h56M68 128h36' stroke='%23354F44' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="手帳入口">
+  <title>手帳工具入口 · BuJo Hub</title>
+  <meta name="description" content="《墨跡帳》與《紙上收件匣》統一入口頁，支援手機加入主畫面離線開啟">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F4EF'/%3E%3Crect x='6' y='5' width='20' height='22' rx='2' fill='none' stroke='%23354F44' stroke-width='2'/%3E%3Cpath d='M11 11h10M11 16h10M11 21h6' stroke='%23354F44' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23F7F4EF'/%3E%3Crect x='42' y='34' width='96' height='112' rx='8' fill='none' stroke='%23354F44' stroke-width='10'/%3E%3Cpath d='M64 68h52M64 94h52M64 120h32' stroke='%23354F44' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="hub-shell">
+    <header class="hub-header">
+      <div class="hub-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
+          <rect x="4.5" y="3.5" width="15" height="17"/>
+          <path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4.5"/>
+        </svg>
+      </div>
+      <div class="hub-heading">
+        <h1 class="hub-title">紙上書桌</h1>
+        <p class="hub-subtitle">BUJO HUB · PERSONAL STATIONERY</p>
+      </div>
+    </header>
+
+    <section class="hub-grid" aria-label="工具入口清單">
+      <!-- Card 1: 墨跡帳 -->
+      <a class="tool-card" href="https://lindazheng04-source.github.io/ink-ledger/">
+        <div class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2L6.2 13.6l3.1 2.9V21h5.4v-4.5l3.1-2.9L12 2.2zm-.65 3.1v6.4a1.65 1.65 0 1 0 1.3 0V5.3h-1.3z"/>
+          </svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-top">
+            <h2 class="tool-name">《墨跡帳》</h2>
+            <span class="tool-slug">INK LEDGER</span>
+          </div>
+          <p class="tool-desc">墨水、鋼筆、紙本、暫緩清單、成就</p>
+        </div>
+        <span class="tool-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Card 2: 紙上收件匣 -->
+      <a class="tool-card" href="https://lindazheng04-source.github.io/paper-bujo/">
+        <div class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 5.5h16v13H4z"/>
+            <path d="M4 13.5h4.5l1.5 2h4l1.5-2H20"/>
+            <path d="M8.5 9.5h7"/>
+          </svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-top">
+            <h2 class="tool-name">《紙上收件匣》</h2>
+            <span class="tool-slug">PAPER BUJO</span>
+          </div>
+          <p class="tool-desc">未來誌、本週待辦、習慣打卡格、積分兌換</p>
+        </div>
+        <span class="tool-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <footer class="hub-footer">
+      <p class="hub-note">各工具資料獨立存於本機瀏覽器，建議每 2～4 週手動匯出 JSON 備份一次。</p>
+    </footer>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
