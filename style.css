@@ -1,11 +1,12 @@
-/* BuJo Hub · Warm Off-White Paper & Deep Ink-Green Minimalist Style (Zero External Fonts/CDN) */
-:root {
+/* BuJo Hub · Warm Off-White Paper (Light) & Warm Charcoal (Dark) Minimalist Style */
+:root,
+[data-theme="light"] {
   --bg-paper: #F7F4EF;
-  --bg-card: #FCFBF8;
+  --bg-card: #FAF8F4;
   --bg-card-hover: #F2EEE6;
   --accent-green: #354F44;
   --accent-green-soft: #E9EFEA;
-  --ink-primary: #272624;
+  --ink-primary: #2C2B29;
   --ink-secondary: #625E56;
   --ink-muted: #8E887E;
   --border: #E2DCD0;
@@ -14,6 +15,19 @@
   --font-serif: "Songti TC", "PMingLiU", "Noto Serif CJK TC", "STSong", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #1E1D1B;
+  --bg-card: #282623;
+  --bg-card-hover: #302D29;
+  --accent-green: #6B9080;
+  --accent-green-soft: #24302B;
+  --ink-primary: #E6E2DC;
+  --ink-secondary: #B5AFA6;
+  --ink-muted: #8E887E;
+  --border: #3A3733;
+  --border-strong: #4E4A44;
 }
 
 *,
@@ -39,6 +53,16 @@ body {
   padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
 }
 
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
 .hub-shell {
   width: 100%;
   max-width: 540px;
@@ -53,9 +77,17 @@ body {
 .hub-header {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 12px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
+}
+
+.hub-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
 
 .hub-mark {
@@ -98,6 +130,39 @@ body {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   color: var(--ink-muted);
+}
+
+/* Theme Toggle */
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background-color: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background-color: var(--bg-card-hover);
+}
+
+.theme-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-btn-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 /* Tool Cards */

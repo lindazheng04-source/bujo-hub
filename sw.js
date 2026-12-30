@@ -1,5 +1,5 @@
 // Offline-first Service Worker for BuJo Hub
-const CACHE_NAME = 'bujo-hub-v2';
+const CACHE_NAME = 'bujo-hub-v3';
 const ASSETS = [
   './',
   './index.html',

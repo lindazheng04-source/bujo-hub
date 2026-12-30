@@ -9,6 +9,17 @@
   <meta name="apple-mobile-web-app-title" content="紙上書桌">
   <title>紙上書桌 · BuJo Hub</title>
   <meta name="description" content="《墨跡帳》、《紙上收件匣》與《斷點書籤》統一入口頁，支援手機加入主畫面離線開啟">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('bujo_theme_mode') || 'auto';
+        var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#1E1D1B' : '#F7F4EF');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F4EF'/%3E%3Crect x='6' y='5' width='20' height='22' rx='2' fill='none' stroke='%23354F44' stroke-width='2'/%3E%3Cpath d='M11 11h10M11 16h10M11 21h6' stroke='%23354F44' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23F7F4EF'/%3E%3Crect x='42' y='34' width='96' height='112' rx='8' fill='none' stroke='%23354F44' stroke-width='10'/%3E%3Cpath d='M64 68h52M64 94h52M64 120h32' stroke='%23354F44' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
@@ -17,16 +28,23 @@
 <body>
   <main class="hub-shell">
     <header class="hub-header">
-      <div class="hub-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
-          <rect x="4.5" y="3.5" width="15" height="17"/>
-          <path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4.5"/>
-        </svg>
+      <div class="hub-brand">
+        <div class="hub-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
+            <rect x="4.5" y="3.5" width="15" height="17"/>
+            <path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4.5"/>
+          </svg>
+        </div>
+        <div class="hub-heading">
+          <h1 class="hub-title">紙上書桌</h1>
+          <p class="hub-subtitle">BUJO HUB · PERSONAL STATIONERY</p>
+        </div>
       </div>
-      <div class="hub-heading">
-        <h1 class="hub-title">紙上書桌</h1>
-        <p class="hub-subtitle">BUJO HUB · PERSONAL STATIONERY</p>
-      </div>
+
+      <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="切換顯示主題">
+        <span class="theme-btn-icon" id="theme-btn-icon" aria-hidden="true"></span>
+        <span class="theme-btn-label" id="theme-btn-label">自動</span>
+      </button>
     </header>
 
     <section class="hub-grid" aria-label="工具入口清單">
@@ -103,11 +121,66 @@
   </main>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
+    (function () {
+      var KEY = 'bujo_theme_mode';
+      var MODES = ['auto', 'dark', 'light'];
+      var LABELS = { auto: '自動', dark: '黑夜', light: '白天' };
+      var ICONS = {
+        auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15v-15z" fill="currentColor" stroke="none"/></svg>',
+        light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19 14.5A7.2 7.2 0 0 1 9.5 5a7.2 7.2 0 1 0 9.5 9.5z"/></svg>'
+      };
+
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      var btn = document.getElementById('theme-toggle-btn');
+      var iconEl = document.getElementById('theme-btn-icon');
+      var labelEl = document.getElementById('theme-btn-label');
+
+      function getMode() {
+        try {
+          var v = localStorage.getItem(KEY);
+          return MODES.indexOf(v) !== -1 ? v : 'auto';
+        } catch (e) {
+          return 'auto';
+        }
+      }
+
+      function applyTheme(mode) {
+        var isDark = mode === 'dark' || (mode === 'auto' && mq && mq.matches);
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#1E1D1B' : '#F7F4EF');
+        if (iconEl) iconEl.innerHTML = ICONS[mode] || ICONS.auto;
+        if (labelEl) labelEl.textContent = LABELS[mode] || LABELS.auto;
+        if (btn) {
+          btn.setAttribute('data-theme-mode', mode);
+          btn.setAttribute('title', '顯示主題：' + (LABELS[mode] || LABELS.auto) + '（點擊切換）');
+        }
+      }
+
+      applyTheme(getMode());
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var cur = getMode();
+          var next = MODES[(MODES.indexOf(cur) + 1) % MODES.length];
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', function () {
+          if (getMode() === 'auto') applyTheme('auto');
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
