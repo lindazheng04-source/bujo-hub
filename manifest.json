@@ -1,7 +1,7 @@
 {
   "name": "紙上書桌 · BuJo Hub",
   "short_name": "紙上書桌",
-  "description": "《墨跡帳》與《紙上收件匣》極簡離線統一入口頁",
+  "description": "《墨跡帳》、《紙上收件匣》、《斷點書籤》與《日用品庫存》極簡統一入口頁",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
